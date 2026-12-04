@@ -1,0 +1,10 @@
+name,username,status,department
+Sarah,sjohnson,active,HR
+John,jmoyo,inactive,IT
+Mary,mmoyo,active,Finance
+David,dchirwa,inactive,IT
+Peter,,active,IT
+Lucy,lmoyo,active,
+,jsmith,active,IT
+David, sjohnson ,IT,Active
+Sarah,sjohnson,active,HR

@@ -2,52 +2,58 @@
 
 ## Overview
 
-Ubuntu Tech Solutions is a simulated managed IT services company built to practice hands-on AWS cloud administration and IT support skills.
+Ubuntu Tech Solutions is a simulated managed IT services company built to practice hands-on AWS cloud administration, infrastructure management, security, and IT support skills.
 
-This repository documents the design, deployment, troubleshooting, and monitoring of the company's AWS environment — from identity management through compute, storage, networking, high availability, and managed databases. Each project is written up as a real IT support engagement, complete with a business problem, the solution implemented, screenshot evidence, and (where applicable) a support ticket documenting the incident lifecycle.
+This repository documents the design, deployment, troubleshooting, and monitoring of the company's AWS environment — from identity management and compute infrastructure through networking, high availability, managed databases, security hardening, and serverless automation.
 
-## Company Profile
+Each project is documented as a practical technical engagement. Depending on the project, documentation includes the business problem, implementation, configuration decisions, troubleshooting, findings, remediation, and screenshot evidence.
 
-| | |
-|---|---|
-| **Industry** | Managed IT Services |
-| **Cloud Provider** | Amazon Web Services |
-| **Role** | Junior Cloud Administrator / IT Support Technician |
-| **Current Stage** | Startup → Cloud Migration |
+## Company Profilese
+
+|                    |                                                    |
+| ------------------ | -------------------------------------------------- |
+| **Industry**       | Managed IT Services                                |
+| **Cloud Provider** | Amazon Web Services                                |
+| **Role**           | Junior Cloud Administrator / IT Support Technician |
+| **Current Stage**  | Startup → Cloud Migration                          |
 
 ## Projects Completed
 
-| # | Project | Focus | Status |
-|---|---|---|---|
-| 001 | [Employee Identity & Access Management](./projects/001-iam) | IAM users, groups, least-privilege policies | ✅ Complete |
-| 002 | [EC2 Deployment Lab](./projects/002-ec2-deployment-lab) | Ubuntu EC2, SSH, Apache web server deployment | ✅ Complete |
-| 003 | [S3 Static Website Hosting](./projects/003-s3-static-website-lab-hosting) | S3 bucket configuration, public access, static hosting | ✅ Complete |
-| 004 | [EBS Storage Management Lab](./projects/004-ebs-storage-lab) | EBS volumes, Linux mounting, Availability Zone troubleshooting | ✅ Complete |
-| 005 | [CloudWatch Monitoring Lab](./projects/005-cloudwatch-monitoring-lab) | CloudWatch alarms, SNS alerting, incident response | ✅ Complete |
-| 006 | [Highly Available Web Application](./projects/006-load-balancer-lab) | Application Load Balancer, multi-AZ EC2, health checks | ✅ Complete |
-| 007 | [Auto Scaling Web Application Lab](./projects/007-auto-scaling-lab) | Launch Templates, Auto Scaling Groups, ALB integration | ✅ Complete |
-| 008 | [RDS PostgreSQL Database Lab](./projects/008-rds-lab) | Managed RDS PostgreSQL, private subnets, Secrets Manager, IAM roles | ✅ Complete |
+| #   | Project                                                                   | Focus                                                                                | Status   |
+| --- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | -------- |
+| 001 | [Employee Identity & Access Management](./projects/001-iam)               | IAM users, groups, least-privilege policies                                          | Complete |
+| 002 | [EC2 Deployment Lab](./projects/002-ec2-deployment-lab)                   | Ubuntu EC2, SSH, Apache web server deployment                                        | Complete |
+| 003 | [S3 Static Website Hosting](./projects/003-s3-static-website-lab-hosting) | S3 bucket configuration, public access, static hosting                               | Complete |
+| 004 | [EBS Storage Management Lab](./projects/004-ebs-storage-lab)              | EBS volumes, Linux mounting, Availability Zone troubleshooting                       | Complete |
+| 005 | [CloudWatch Monitoring Lab](./projects/005-cloudwatch-monitoring-lab)     | CloudWatch alarms, SNS alerting, incident response                                   | Complete |
+| 006 | [Highly Available Web Application](./projects/006-load-balancer-lab)      | Application Load Balancer, multi-AZ EC2, health checks                               | Complete |
+| 007 | [Auto Scaling Web Application Lab](./projects/007-auto-scaling-lab)       | Launch Templates, Auto Scaling Groups, ALB integration                               | Complete |
+| 008 | [RDS PostgreSQL Database Lab](./projects/008-rds-lab)                     | Managed RDS PostgreSQL, private subnets, Secrets Manager, IAM roles                  | Complete |
+| 009 | [IAM Security Hardening Lab](./projects/009-iam-security-hardening-lab)   | IAM policy review, permission cleanup, MFA, S3 read-only access validation           | Complete |
+| 010 | [AWS Account Audit Tool](./projects/010-aws-account-audit-tool)           | S3-triggered Lambda processing, Python CSV auditing, JSON reports, failure isolation | Complete |
 
-Each project folder contains its own `README.md` with full write-up, a `commands.md` reference where Linux/CLI work was involved, screenshot evidence, and (for projects framed as an IT support incident) a `support-ticket.md` or `troubleshooting.md`.
+Each project folder contains its own `README.md` with the project write-up. Additional documentation may include command references, troubleshooting notes, findings and remediation, policy files, sample data, and screenshot evidence.
 
 ## Skills Demonstrated Across This Repository
 
-| Category | Skills |
-|---|---|
-| **Identity & Access** | IAM users/groups/policies, least-privilege access, role separation, MFA, IAM roles for EC2-to-AWS-service authorization |
-| **Compute** | EC2 deployment, Security Groups, SSH key-based access, Apache web server, Launch Templates, Auto Scaling Groups |
-| **Storage** | S3 static website hosting, bucket policies, EBS volume provisioning and mounting |
-| **Networking & High Availability** | Application Load Balancer, target groups, health checks, multi-AZ deployment, private/public subnet segmentation, route tables |
-| **Databases & Secrets Management** | Amazon RDS (PostgreSQL), DB subnet groups, security-group-restricted database access, AWS Secrets Manager for runtime credential retrieval |
-| **Monitoring & Alerting** | CloudWatch metrics/dashboards/alarms, SNS notifications, incident response |
-| **Linux Administration** | Package management, filesystem/mount configuration (`/etc/fstab`), process/CPU troubleshooting (`top`, `stress`), PostgreSQL client configuration |
-| **Documentation** | Business-problem framing, IT support ticket workflow, root-cause and resolution write-ups |
+| Category                            | Skills                                                                                                                                                    |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Identity & Access Management**    | IAM users, groups and policies, least-privilege access, role separation, MFA, IAM roles for EC2-to-AWS-service authorization                              |
+| **Security & Access Validation**    | IAM policy review, removal of unnecessary permissions, S3 read-only access, authorization testing, access-denied verification                             |
+| **Compute**                         | EC2 deployment, Security Groups, SSH key-based access, Apache web server, Launch Templates, Auto Scaling Groups                                           |
+| **Storage**                         | S3 static website hosting, bucket policies, S3 object permissions, EBS volume provisioning and mounting                                                   |
+| **Networking & High Availability**  | Application Load Balancer, target groups, health checks, multi-AZ deployment, private/public subnet segmentation, route tables                            |
+| **Databases & Secrets Management**  | Amazon RDS (PostgreSQL), DB subnet groups, security-group-restricted database access, AWS Secrets Manager for runtime credential retrieval                |
+| **Monitoring & Alerting**           | CloudWatch metrics, dashboards and alarms, SNS notifications, incident response                                                                           |
+| **Serverless & Automation**         | AWS Lambda, S3 event notifications, event-driven processing, Python automation, CSV parsing, JSON report generation, per-file failure isolation           |
+| **Linux Administration**            | Package management, filesystem and mount configuration (`/etc/fstab`), process and CPU troubleshooting (`top`, `stress`), PostgreSQL client configuration |
+| **Documentation & Troubleshooting** | Business-problem framing, technical evidence, IT support workflows, root-cause analysis, findings, remediation, and limitations                           |
 
 ## Architecture & Company Documentation
 
-- [Company Structure](./docs/company-structure.md) — org chart and departmental breakdown for the fictional company
-- [Architecture Diagram](./docs/architecture.md)
-- [Diagrams](./diagrams/diagrams.md)
+- [Company Structure](./docs/company-structure.md) — organizational structure and departmental breakdown for the fictional company
+- [Architecture Documentation](./docs/architecture.md)
+- [Architecture Diagrams](./diagrams/diagrams.md)
 
 ## Repository Structure
 
@@ -63,12 +69,15 @@ ubuntu-tech-solutions-cloud/
     ├── 005-cloudwatch-monitoring-lab/      # CloudWatch monitoring & SNS alerting
     ├── 006-load-balancer-lab/              # Application Load Balancer + multi-AZ EC2
     ├── 007-auto-scaling-lab/               # Launch Templates + Auto Scaling Groups
-    └── 008-rds-lab/                        # RDS PostgreSQL + Secrets Manager + IAM roles
+    ├── 008-rds-lab/                        # RDS PostgreSQL + Secrets Manager + IAM roles
+    ├── 009-iam-security-hardening-lab/     # IAM security review and access validation
+    └── 010-aws-account-audit-tool/         # S3 + Lambda serverless account auditing
 ```
 
 ## About This Portfolio
 
-This repository is part of a self-directed path from IT support into cloud engineering. Each lab is designed to mirror a task a Junior Cloud Administrator or Help Desk Technician might realistically be assigned — provisioning access, deploying and securing infrastructure, building high-availability web tiers, standing up managed databases, and building monitoring/alerting so issues are caught before they affect users — with documentation written the way it would be for a real team, not just a checklist of console clicks.
+This repository is part of a self-directed path from IT support into cloud engineering and DevOps.
 
+The projects are designed to develop practical skills through implementation, testing, troubleshooting, and documentation. They cover foundational cloud administration tasks as well as more involved infrastructure and automation work.
 
-
+The goal is to build progressively more capable systems, understand the reasoning behind technical decisions, document limitations honestly, and develop the skills needed to contribute effectively in an IT support, cloud support, or junior cloud engineering environment.
