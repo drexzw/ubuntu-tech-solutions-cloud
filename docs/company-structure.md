@@ -1,33 +1,39 @@
+
 # Ubuntu Tech Solutions Company Structure
 
-## Executive Leadership
+Ubuntu Tech Solutions is a fictional managed IT services company created for this portfolio.
 
-CEO
+## Organization Chart
 
----
+```mermaid
+flowchart TB
+    CEO["Chief Executive Officer"]
 
-## Information Technology Department
+    CEO --> IT["IT Manager"]
+    CEO --> DEV["Development Department"]
+    CEO --> FIN["Finance Department"]
 
-IT Manager
+    IT --> CLOUD["Cloud Administrator"]
+    IT --> HD["Help Desk Team"]
+    IT --> SYS["Systems Administrator"]
 
-│
+    DEV --> ENG["Software Engineers"]
+    DEV --> QA["QA Engineers"]
 
-├── Cloud Administrator
+    FIN --> FM["Finance Manager"]
+```
 
-├── Help Desk Team
+## Department Responsibilities
 
-└── Systems Administrator
+| Department | Roles | Primary responsibility |
+|---|---|---|
+| Executive | CEO | Company leadership and strategic decisions |
+| Information Technology | IT Manager, Cloud Administrator, Help Desk Team, Systems Administrator | IT support, infrastructure, cloud operations and security |
+| Development | Software Engineers, QA Engineers | Software development and quality assurance |
+| Finance | Finance Manager | Financial planning, accounting and financial operations |
 
----
+## Relationship to the AWS Projects
 
-## Development Department
+The Information Technology Department's roles provide the business context for the IAM groups and access controls demonstrated in projects 001 and 009.
 
-├── Software Engineers
-
-└── QA Engineers
-
----
-
-## Finance Department
-
-Finance Manager
+The organization chart represents the fictional company's proposed structure. It does not claim that every role or department was separately implemented in AWS.

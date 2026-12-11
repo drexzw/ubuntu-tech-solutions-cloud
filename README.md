@@ -8,7 +8,7 @@ This repository documents the design, deployment, troubleshooting, and monitorin
 
 Each project is documented as a practical technical engagement. Depending on the project, documentation includes the business problem, implementation, configuration decisions, troubleshooting, findings, remediation, and screenshot evidence.
 
-## Company Profilese
+## Company Profile
 
 |                    |                                                    |
 | ------------------ | -------------------------------------------------- |
