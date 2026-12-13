@@ -52,37 +52,55 @@ To address this, an RDS PostgreSQL instance was deployed into private subnets th
 
 The existing VPC (`ubuntu-tech-vpc`, `10.0.0.0/16`) already had public and private subnets across two Availability Zones. A dedicated private route table (`ubuntu-tech-db-private-rt`) was created and explicitly associated with both private subnets, keeping database traffic off the public route table.
 
-*(`01-vpc-resource-map-subnets-routes.png`, `04-db-private-route-table-created.png`, `05-route-table-subnet-associations.png`)*
+![Vpc resource map subnets routes](screenshots/01-vpc-resource-map-subnets-routes.png)
+
+![Db private route table created](screenshots/04-db-private-route-table-created.png)
+
+![Route table subnet associations](screenshots/05-route-table-subnet-associations.png)
 
 ### 2. DB Subnet Group
 
 A DB subnet group (`ubuntu-tech-db-subnet-group`) was created spanning the two private subnets (`us-east-2a`, `us-east-2b`), so RDS can place the instance without any public exposure.
 
-*(`02-db-subnet-group-created.png`)*
+![Db subnet group created](screenshots/02-db-subnet-group-created.png)
 
 ### 3. Security Group
 
 A dedicated security group (`ubuntu-tech-rds-sg`) was created, allowing inbound PostgreSQL traffic (TCP 5432) only from specific EC2 security groups rather than from any IP range.
 
-*(`03-rds-security-group-created.png`, `08-security-group-rules-ec2-inbound.png`)*
+![Rds security group created](screenshots/03-rds-security-group-created.png)
+
+![Security group rules ec2 inbound](screenshots/08-security-group-rules-ec2-inbound.png)
 
 ### 4. RDS Instance
 
 The `ubuntu-tech-rds` PostgreSQL instance (`db.t4g.micro`, single-AZ, `us-east-2a`) was launched using the subnet group and security group above, with a connection set up between the instance and the EC2 client. Credentials are managed through Secrets Manager rather than IAM database authentication.
 
-*(`06-rds-instance-created-connected-ec2.png`, `07-rds-connection-code-snippet.png`)*
+![Rds instance created connected ec2](screenshots/06-rds-instance-created-connected-ec2.png)
+
+![Rds connection code snippet](screenshots/07-rds-connection-code-snippet.png)
 
 ### 5. Connecting From EC2
 
 The PostgreSQL client was installed on the EC2 instance, and the RDS TLS certificate bundle was downloaded so the connection could use `sslmode=verify-full`. The first connection attempt failed with an IAM credentials error — see `troubleshooting.md`, Issue 1. An IAM role scoped to read-only Secrets Manager access was created and attached to the instance, verified with `aws sts get-caller-identity`, after which the connection succeeded.
 
-*(`09-ec2-install-postgresql-client.png`, `10-ec2-download-cert-set-rdshost.png`, `11-psql-connect-failed-nocredentials.png`, `12-iam-role-created-secrets-access.png`, `13-iam-role-attached-to-ec2.png`, `14-verify-role-sts-get-caller-identity.png`)*
+![Ec2 install postgresql client](screenshots/09-ec2-install-postgresql-client.png)
+
+![Ec2 download cert set rdshost](screenshots/10-ec2-download-cert-set-rdshost.png)
+
+![Psql connect failed nocredentials](screenshots/11-psql-connect-failed-nocredentials.png)
+
+![Iam role created secrets access](screenshots/12-iam-role-created-secrets-access.png)
+
+![Iam role attached to ec2](screenshots/13-iam-role-attached-to-ec2.png)
+
+![Verify role sts get caller identity](screenshots/14-verify-role-sts-get-caller-identity.png)
 
 ### 6. Database Validation
 
 An `employees` table was created and populated with sample IT/HR records, then queried successfully over the encrypted connection — confirming the database is reachable, writable, and readable end-to-end from the authorized instance.
 
-*(`15-psql-create-insert-select-success.png`)*
+![Psql create insert select success](screenshots/15-psql-create-insert-select-success.png)
 
 ### 7. Credential Handling on a Second Instance
 
@@ -90,13 +108,17 @@ A second EC2 instance without the IAM role attached was used to re-run the same 
 
 **Not pictured / caveat:** this does not test whether `ubuntu-tech-rds-sg` blocks network access from that instance — the command fails at the AWS CLI/Secrets Manager step, before `psql` ever attempts to reach the database over the network. See `troubleshooting.md`, Issue 2, for what this screenshot does and doesn't demonstrate.
 
-*(`16-second-instance-same-credentials-error.png`)*
+![Second ec2 connection denied](screenshots/16-second-ec2-connection-denied.png)
 
 ### 8. Monitoring and Configuration Review
 
 The instance's status, DB Load metric, and backup/maintenance settings (7-day automated backups, defined backup and maintenance windows) were reviewed in the RDS console.
 
-*(`17-rds-monitoring-status-available.png`, `18-rds-db-load-metrics.png`, `19-rds-maintenance-backups-config.png`)*
+![Rds monitoring status available](screenshots/17-rds-monitoring-status-available.png)
+
+![Rds db load metrics](screenshots/18-rds-db-load-metrics.png)
+
+![Rds maintenance backups config](screenshots/19-rds-maintenance-backups-config.png)
 
 ## Validation
 
