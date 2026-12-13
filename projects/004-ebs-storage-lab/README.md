@@ -145,6 +145,68 @@ The following were verified:
 
 ## Evidence
 
-Screenshots documenting the lab are stored in the `screenshots/` directory.
+Screenshots are in the `screenshots/` directory. The captions below describe what each image shows.
 
-The screenshots document the process from EC2 deployment and EBS creation through attachment, Linux configuration, mounting, and persistence testing.
+![EC2 instance ubuntu-web-server, running, type t2.micro.](screenshots/001-ec-instance.png)
+
+*Screenshot 001: EC2 instance `ubuntu-web-server`, running, type `t2.micro`.*
+
+![New 10 GiB gp3 EBS volume in us-east-2c, state Available, not yet attached.](screenshots/002-ebs-volume-created.png)
+
+*Screenshot 002: New 10 GiB gp3 EBS volume in `us-east-2c`, state Available, not yet attached.*
+
+![The volume is now In-use, attached to ubuntu-web-server as /dev/sdf.](screenshots/003-ebs-volume-attached.png)
+
+*Screenshot 003: The volume is now In-use, attached to `ubuntu-web-server` as `/dev/sdf`.*
+
+![lsblk: the new 10G disk xvdf appears with no partitions or mount point.](screenshots/004-volume-availability-zone.png)
+
+*Screenshot 004: `lsblk`: the new 10G disk `xvdf` appears with no partitions or mount point.*
+
+![lsblk -f: xvdf has no filesystem yet.](screenshots/005-ebs-volume-tagged.png)
+
+*Screenshot 005: `lsblk -f`: `xvdf` has no filesystem yet.*
+
+![sudo mkfs.ext4 /dev/xvdf, then lsblk -f shows xvdf as ext4.](screenshots/006-ebs-volume-available.png)
+
+*Screenshot 006: `sudo mkfs.ext4 /dev/xvdf`, then `lsblk -f` shows `xvdf` as `ext4`.*
+
+![Mount point directory created with sudo mkdir /data.](screenshots/007-attach-ebs-volume.png)
+
+*Screenshot 007: Mount point directory created with `sudo mkdir /data`.*
+
+![sudo mount /dev/xvdf /data, then df -h lists /dev/xvdf (9.8G) mounted on /data.](screenshots/008-ebs-volume-attached.png)
+
+*Screenshot 008: `sudo mount /dev/xvdf /data`, then `df -h` lists `/dev/xvdf` (9.8G) mounted on `/data`.*
+
+![A test file written to /data and read back: "EBS Storage test".](screenshots/009-linux-block-device.png)
+
+*Screenshot 009: A test file written to `/data` and read back: "EBS Storage test".*
+
+![sudo blkid /dev/xvdf shows the volume's UUID and type ext4.](screenshots/010-ebs-volume-formatted.png)
+
+*Screenshot 010: `sudo blkid /dev/xvdf` shows the volume's UUID and type `ext4`.*
+
+![/etc/fstab open in nano with a UUID line that mounts the volume at /data (ext4 defaults,nofail 0 2).](screenshots/011-ebs-mount-point-created.png)
+
+*Screenshot 011: `/etc/fstab` open in nano with a UUID line that mounts the volume at `/data` (`ext4 defaults,nofail 0 2`).*
+
+![sudo systemctl daemon-reload and sudo mount -a, then df -h shows /dev/xvdf mounted on /data.](screenshots/012-ebs-volume-mounted.png)
+
+*Screenshot 012: `sudo systemctl daemon-reload` and `sudo mount -a`, then `df -h` shows `/dev/xvdf` mounted on `/data`.*
+
+![A fresh SSH login followed by df -h. The list shown does not include /dev/xvdf or /data. The screenshot does not show why.](screenshots/013-fstab-configuration.png)
+
+*Screenshot 013: A fresh SSH login followed by `df -h`. The list shown does not include `/dev/xvdf` or `/data`. The screenshot does not show why.*
+
+![ls -l /data shows lost+found and test-file.txt, and cat prints "EBS Storage test".](screenshots/014-ebs-persistent-mount-verified.png)
+
+*Screenshot 014: `ls -l /data` shows `lost+found` and `test-file.txt`, and `cat` prints "EBS Storage test".*
+
+### Where the screenshots and this write-up differ
+
+* **Mount point:** the screenshots show the volume mounted at `/data`. This README, `commands.md`, `deployment-notes.md` and `support-ticket.md` say `/mnt/ebs-data`.
+* **Availability Zone mismatch:** the volume created in `us-east-2a` that could not be attached is **not pictured**. The only volume pictured is in `us-east-2c`.
+* **Resource tags:** **not pictured**. The volume screenshots do not show a tags section.
+* **Reboot test:** **not pictured**. Screenshot 013 is a fresh login where the volume is not listed in `df -h`, and the files do not show whether a reboot happened.
+* **File names:** from `004` onward the file names describe a different step than the image shows. For example, `004-volume-availability-zone.png` shows `lsblk`. The captions above describe the images themselves.
