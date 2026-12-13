@@ -69,11 +69,39 @@ S3 Bucket
 
 ## Screenshots
 
-Screenshots taken during the lab are stored separately.
+Full step-by-step notes are in [deployment-notes.md](./deployment-notes.md).
 
-**Screenshots:**
-[View Screenshots](https://github.com/drexzw/ubuntu-tech-solutions-cloud/tree/main/projects/003-s3-static-website-lab-hosting/screenshots)
+![Bucket ubuntu-tech-solutions--static-site-2026 created, with no objects yet.](screenshots/01-bucket-created.png)
 
+*Bucket `ubuntu-tech-solutions--static-site-2026` created, with no objects yet.*
+
+![Static website hosting enabled on the bucket.](screenshots/02-static-hosting-enabled.png)
+
+*Static website hosting enabled on the bucket.*
+
+![The website page opened from a local file.](screenshots/03-local-website.png)
+
+*The website page opened from a local file.*
+
+![Upload summary: index.html and style.css uploaded (style.css is 0 B).](screenshots/04-files-uploaded.png)
+
+*Upload summary: `index.html` and `style.css` uploaded (`style.css` is 0 B).*
+
+![Block all public access set to Off.](screenshots/05-bucket-permissions.png)
+
+*Block all public access set to Off.*
+
+![The website endpoint returning 403 Access Denied before the bucket policy was added.](screenshots/06-403-access-denied.png)
+
+*The website endpoint returning 403 Access Denied before the bucket policy was added.*
+
+![Bucket policy applied to allow public reads of the bucket's objects.](screenshots/07-bucket-policy.png)
+
+*Bucket policy applied to allow public reads of the bucket's objects.*
+
+![The website loading from the S3 website endpoint.](screenshots/07-final-verification.png)
+
+*The website loading from the S3 website endpoint.*
 ---
 
 ## Key AWS Concepts Demonstrated
@@ -111,6 +139,7 @@ This lab provided hands-on experience with AWS S3 configuration, object storage,
 
 ## Documentation
 
-* [Commands](https://github.com/drexzw/ubuntu-tech-solutions-cloud/blob/main/projects/003-s3-static-website-lab-hosting/commands.md)
-* [Deployment Notes](https://github.com/drexzw/ubuntu-tech-solutions-cloud/blob/main/projects/003-s3-static-website-lab-hosting/commands.md)
+* [Commands](./commands.md)
+* [Troubleshooting: 403 Access Denied](./troubleshooting.md)
+* [Deployment Notes](./deployment-notes.md)
 * [Screenshots](./screenshots/)
