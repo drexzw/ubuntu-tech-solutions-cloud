@@ -109,6 +109,36 @@ The configuration creates a simple Ubuntu Tech Solutions web page identifying th
 
 This allows the environment to demonstrate that newly launched instances can become functional web servers without requiring manual configuration.
 
+## Screenshots
+
+![Launch template ubuntu-tech-web-template: version 1 (default), instance type t3.micro, key pair ubuntu-tech-key.](screenshots/01-launch-template-created.png)
+
+*Screenshot 01: Launch template `ubuntu-tech-web-template`: version 1 (default), instance type `t3.micro`, key pair `ubuntu-tech-key`.*
+
+![Auto Scaling group ubuntu-web-tech-asg: desired capacity 2, scaling limits 2 to 4, status At desired capacity.](screenshots/02-asg-created-details.png)
+
+*Screenshot 02: Auto Scaling group `ubuntu-web-tech-asg`: desired capacity 2, scaling limits 2 to 4, status At desired capacity.*
+
+![Instance management: two instances InService and Healthy.](screenshots/03-asg-initial-instances-healthy.png)
+
+*Screenshot 03: Instance management: two instances InService and Healthy.*
+
+![After "Successfully detached instance(s)": three instances listed, one Detaching, one Terminating (Unhealthy) and one InService.](screenshots/04-asg-instance-detaching-terminating.png)
+
+*Screenshot 04: After "Successfully detached instance(s)": three instances listed, one Detaching, one Terminating (Unhealthy) and one InService.*
+
+![Target group ubuntu-tech-web-tg: 6 registered targets, 3 Healthy, 1 Initial and 2 Draining.](screenshots/05-target-group-draining-scaling-event.png)
+
+*Screenshot 05: Target group `ubuntu-tech-web-tg`: 6 registered targets, 3 Healthy, 1 Initial and 2 Draining.*
+
+![Auto Scaling group status Updating capacity, with desired capacity still 2. Four instances are listed: one Detaching, one Terminating and two InService. This is reconciliation back to 2, not a scale-out test.](screenshots/06-asg-updating-capacity-4-instances.png)
+
+*Screenshot 06: Auto Scaling group status Updating capacity, with desired capacity still 2. Four instances are listed: one Detaching, one Terminating and two InService. This is reconciliation back to 2, not a scale-out test.*
+
+![Target group: 5 registered targets, 4 Healthy and 1 Draining.](screenshots/07-target-group-healthy-post-scaling.png)
+
+*Screenshot 07: Target group: 5 registered targets, 4 Healthy and 1 Draining.*
+
 ## Validation
 
 The completed environment was validated by checking:
