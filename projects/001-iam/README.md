@@ -93,6 +93,51 @@ This separation ensures that a compromised or misused account in one group canno
 
 ---
 
+# Evidence
+
+The administrators' group is named `CLoudAdmins` (capital L) in AWS, as the screenshots show. More detail on each screenshot is in [notes.md](notes.md).
+
+![IAM dashboard at the start. Security recommendations show the root user has MFA and no active access keys. The account has no IAM users or groups yet.](screenshots/01-iam-dashboard.png)
+
+*Screenshot 01: IAM dashboard at the start. Security recommendations show the root user has MFA and no active access keys. The account has no IAM users or groups yet.*
+
+![The three IAM groups: CLoudAdmins, HelpDesk and Interns. Interns shows no permissions defined yet.](screenshots/02-iam-group-list.png)
+
+*Screenshot 02: The three IAM groups: `CLoudAdmins`, `HelpDesk` and `Interns`. `Interns` shows no permissions defined yet.*
+
+![CLoudAdmins permissions: AdministratorAccess, AmazonEC2FullAccess, AmazonS3FullAccess and IAMFullAccess.](screenshots/03-Cloud-admin-policies.png)
+
+*Screenshot 03: `CLoudAdmins` permissions: `AdministratorAccess`, `AmazonEC2FullAccess`, `AmazonS3FullAccess` and `IAMFullAccess`.*
+
+![IAM users: intern.01, k.smith-cloudmain and l.james-helpdesk, each in one group.](screenshots/04-users.png)
+
+*Screenshot 04: IAM users: `intern.01`, `k.smith-cloudmain` and `l.james-helpdesk`, each in one group.*
+
+![k.smith-cloudmain has four policies, all attached through the CLoudAdmins group.](screenshots/05-k-smith-permissions.png)
+
+*Screenshot 05: `k.smith-cloudmain` has four policies, all attached through the `CLoudAdmins` group.*
+
+![Custom policy for interns in the JSON editor: list and read access to a training bucket only.](screenshots/06-tech-training-policy.png)
+
+*Screenshot 06: Custom policy for interns in the JSON editor: list and read access to a training bucket only.*
+
+![Interns group with the customer-managed policy ubuntu-tech-training-bucket attached.](screenshots/07-intern-policy-attached.png)
+
+*Screenshot 07: `Interns` group with the customer-managed policy `ubuntu-tech-training-bucket` attached.*
+
+![Passkey MFA device assigned to k.smith-cloudmain. Console access is shown as disabled for that user.](screenshots/09-mfa-enabled.png)
+
+*Screenshot 09: Passkey MFA device assigned to `k.smith-cloudmain`. Console access is shown as disabled for that user.*
+
+**Not pictured:**
+
+* The account password policy.
+* Signing in as a user from each group to test access, including the intern account being denied EC2.
+* The `HelpDesk` group's policies in this project. Project 009 shows the later state.
+* A screenshot numbered 08. The numbering jumps from 07 to 09.
+
+---
+
 # Challenges / What I'd Do Differently
 
 - Writing a custom least-privilege policy for the Interns group took more trial and error than using managed policies — initial versions were either too permissive or blocked legitimate training actions, which reinforced why testing each role matters.
