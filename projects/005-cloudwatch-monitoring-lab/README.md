@@ -102,14 +102,38 @@ The stress test was stopped, CPU utilization dropped, and the alarm returned to 
 
 Screenshots collected for this project:
 
-1. `01-ec2-instance-running.png` — Ubuntu EC2 instance (`ubuntu-web-server`) confirmed running in the EC2 console.
-2. `02-cloudwatch-cpu-metric.png` — CPUUtilization metric graphed in CloudWatch, confirming the instance is publishing data.
-3. `03-cloudwatch-dashboard.png` — CloudWatch dashboard showing CPUUtilization, NetworkIn, NetworkOut, and StatusCheckFailed.
-4. `04-cloudwatch-alarm-ok.png` — The `Ubuntu-EC2-High-CPU` alarm prior to the stress test, in the **Insufficient Data** state (newly created alarms sit here until enough datapoints have been collected).
-5. `05-high-cpu-detected.png` — CPUUtilization metric climbing after the stress test was started.
-6. `06-cloudwatch-alarm-triggered.png` — The alarm entering the **ALARM** state as CPU utilization crossed the 70% threshold, peaking at 99.6%.
-7. `07-sns-alert-email.png` — SNS email notification confirming the OK → ALARM state change, with full alarm and metric details.
-8. `08-cloudwatch-alarm-recovered.png` — The alarm returning to the **OK** state after the stress test was stopped and CPU utilization dropped.
+![Ubuntu EC2 instance (ubuntu-web-server) confirmed running in the EC2 console.](screenshots/01-ec2-instance-running.png)
+
+*Screenshot 01: Ubuntu EC2 instance (`ubuntu-web-server`) confirmed running in the EC2 console.*
+
+![CPUUtilization metric graphed in CloudWatch, confirming the instance is publishing data.](screenshots/02-cloudwatch-cpu-metric.png)
+
+*Screenshot 02: CPUUtilization metric graphed in CloudWatch, confirming the instance is publishing data.*
+
+![CloudWatch dashboard showing CPUUtilization, NetworkIn, NetworkOut, and StatusCheckFailed.](screenshots/03-cloudwatch-dashboard.png)
+
+*Screenshot 03: CloudWatch dashboard showing CPUUtilization, NetworkIn, NetworkOut, and StatusCheckFailed.*
+
+![The Ubuntu-EC2-High-CPU alarm prior to the stress test, in the Insufficient Data state (newly created alarms sit here until enough datapoints have been collected).](screenshots/04-cloudwatch-alarm-ok.png)
+
+*Screenshot 04: The `Ubuntu-EC2-High-CPU` alarm prior to the stress test, in the **Insufficient Data** state (newly created alarms sit here until enough datapoints have been collected).*
+
+![CPUUtilization metric climbing after the stress test was started.](screenshots/05-high-cpu-detected.png)
+
+*Screenshot 05: CPUUtilization metric climbing after the stress test was started.*
+
+![The alarm entering the ALARM state as CPU utilization crossed the 70% threshold, peaking at 99.6%.](screenshots/06-cloudwatch-alarm-triggered.png)
+
+*Screenshot 06: The alarm entering the **ALARM** state as CPU utilization crossed the 70% threshold, peaking at 99.6%.*
+
+![SNS email notification confirming the OK → ALARM state change, with full alarm and metric details.](screenshots/07-sns-alert-email.png)
+
+*Screenshot 07: SNS email notification confirming the OK → ALARM state change, with full alarm and metric details.*
+
+![The alarm returning to the OK state after the stress test was stopped and CPU utilization dropped.](screenshots/08-cloudwatch-alarm-recovered.png)
+
+*Screenshot 08: The alarm returning to the **OK** state after the stress test was stopped and CPU utilization dropped.*
+
 
 ## Skills Practiced
 
